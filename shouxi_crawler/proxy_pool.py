@@ -103,6 +103,27 @@ class ProxyProvider:
                             )
                         )
                 return proxies
+        
+        # 处理直接的 JSON 数组
+        if isinstance(payload, list):
+            proxies = []
+            for item in payload:
+                if not isinstance(item, dict):
+                    continue
+                ip = str(item.get("ip") or "").strip()
+                port = str(item.get("port") or "").strip()
+                if ip and port:
+                    proxies.append(
+                        ProxyCredential(
+                            ip=ip,
+                            port=port,
+                            user=str(item.get("user") or ""),
+                            pwd=str(item.get("pwd") or ""),
+                            deadline=str(item.get("deadline") or ""),
+                        )
+                    )
+            return proxies
+        
         return []
 
     def fetch(self) -> list[ProxyCredential]:

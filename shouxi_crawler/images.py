@@ -10,12 +10,34 @@ from .jobs import CATEGORY_SLUGS
 from .models import CoinItem, ImageTask
 
 
-SAFE_PATH_RE = re.compile(r"[^A-Za-z0-9._-]+")
+SAFE_PATH_RE = re.compile(r'[<>:"/\\|?*\x00-\x1f]')  # 只移除 Windows/Unix 非法字符
 
 
 def safe_segment(value: str, fallback: str = "unknown") -> str:
-    text = re.sub(r"\s+", " ", str(value or "")).strip().replace("/", "-")
-    text = SAFE_PATH_RE.sub("_", text).strip("._-")
+    r"""
+    将字符串转换为安全的文件名/路径段
+    
+    - 保留中文、日文、韩文等 Unicode 字符
+    - 移除文件系统非法字符: < > : " / \ | ? * 和控制字符
+    - 将多个空格合并为一个下划线
+    - 将路径分隔符 / 替换为 -
+    """
+    text = str(value or "").strip()
+    if not text:
+        return fallback
+    
+    # 替换路径分隔符
+    text = text.replace("/", "-").replace("\\", "-")
+    
+    # 移除非法字符
+    text = SAFE_PATH_RE.sub("_", text)
+    
+    # 合并多个空格为单个下划线
+    text = re.sub(r"\s+", "_", text)
+    
+    # 移除首尾的特殊字符
+    text = text.strip("._-")
+    
     return text or fallback
 
 
