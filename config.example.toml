@@ -1,0 +1,35 @@
+[crawl]
+output = "data/images"
+state_file = "data/crawl_state.json"
+resume = true
+start_page = 1
+max_pages = 0
+limit_items = 0
+delay = 0.5
+timeout = 30
+page_workers = 3
+image_workers = 8
+overwrite = false
+dry_run = false
+include_vf_details = false
+categories = []
+services = []
+
+[proxy]
+enabled = false
+endpoint = "https://api.douyadaili.com/proxy/"
+service = "GetUnl"
+authkey = ""
+num = 10
+lifetime = 0
+prot = 0
+format = "txt"
+cstmfmt = "{ip}|{port}|{user}|{pwd}|{deadline}"
+separator = "\\r\\n"
+detail = 1
+distinct = 0
+portlen = 0
+scheme = "http"
+refresh_threshold = 2
+request_timeout = 15
+max_retries = 3

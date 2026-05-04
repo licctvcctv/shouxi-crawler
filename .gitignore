@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+shouxi_output/
+data/
+config.toml
+.DS_Store
